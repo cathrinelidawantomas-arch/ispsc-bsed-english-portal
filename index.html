@@ -1,102 +1,71 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b59">
-<title>ISPSC Cervantes | BSED English Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISPSC BSED English Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#173b59;--blue:#245b83;--pale:#edf4f8;--line:#dbe3e9;--ink:#1e293b;--muted:#64748b;--green:#16794b}
-*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--navy);color:white;padding:18px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:800;letter-spacing:.03em}.brand small{display:block;font-weight:500;color:#c8d8e5;font-size:11px;letter-spacing:.12em}
-main{max-width:1120px;margin:22px auto;padding:0 16px}.notice{background:#fff7df;border:1px solid #efd58a;color:#694f0b;padding:11px 14px;border-radius:10px;font-size:13px;margin-bottom:16px}
-.toolbar,.card{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 2px 8px #173b5908}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:25px;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}p.sub{margin:0;color:var(--muted);font-size:13px}
-select,input,button{font:inherit;border-radius:9px;padding:10px 12px;border:1px solid #cbd5e1;background:white;color:var(--ink)}
-button{cursor:pointer;background:var(--navy);color:white;border-color:var(--navy);font-weight:650}button.secondary{background:white;color:var(--navy)}button.small{padding:7px 10px;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:var(--pale);padding:14px;border-radius:11px}.stat b{display:block;font-size:22px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:#e8eef3;color:#25445d;border:0}.tabs button.active{background:var(--navy);color:white}
-table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef3f7;color:#29465d;font-size:12px}td.code{white-space:nowrap;font-weight:650}td.grade{width:110px}td input{width:88px;padding:7px}
-.semester{margin-top:18px}.semester h3{font-size:14px;background:#e9eff5;padding:9px 11px;border-radius:8px;margin:0 0 8px}
-.muted{color:var(--muted)}.pill{display:inline-block;border-radius:99px;background:#e8f4ed;color:#17613d;padding:3px 9px;font-size:11px;font-weight:700}
-.hidden{display:none!important}.fieldrow{display:flex;gap:10px;flex-wrap:wrap}.fieldrow label{display:grid;gap:5px;font-size:12px;color:var(--muted)}.fieldrow input{min-width:180px}
-footer{max-width:1120px;margin:24px auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
-@media(max-width:650px){header{padding:15px 16px}main{margin:14px auto}.grid{grid-template-columns:1fr 1fr}h1{font-size:21px}table{font-size:12px}th,td{padding:8px 6px}td.grade{width:80px}td input{width:68px}.hide-mobile{display:none}}
-@media print{header,.notice,.toolbar,.tabs,.no-print,footer{display:none!important}body{background:white}main{max-width:none;margin:0;padding:0}.card{box-shadow:none;border:0;padding:0}.semester{break-inside:avoid}table{font-size:10px}}
-</style></head>
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;color:#172b3d}
+header{background:#173b59;color:white;padding:24px;text-align:center}
+main{max-width:430px;margin:65px auto;padding:25px;background:white;border-radius:14px;box-shadow:0 3px 15px #0001}
+h2{text-align:center}
+input,button{box-sizing:border-box;width:100%;padding:13px;margin:9px 0;border-radius:7px;border:1px solid #ccd5df;font-size:16px}
+button{background:#173b59;color:white;border:0;font-weight:bold;cursor:pointer}
+#message{margin-top:15px;overflow-wrap:anywhere}
+</style>
+</head>
 <body>
-<header><div class="brand">ISPSC <small>CERVANTES CAMPUS · BSED ENGLISH</small></div><div style="font-size:13px">Academic Progress Portal</div></header>
+<header>
+<h2>ISPSC – CERVANTES CAMPUS</h2>
+BSED ENGLISH ACADEMIC PORTAL
+</header>
 <main>
-<div class="notice"><b>Prototype only:</b> This version stores demo entries in this browser only. It has no secure login or shared database. Do not enter real student information or official grades.</div>
-<div class="toolbar">
- <div><h1>BSED English Academic Portal</h1><p class="sub">Prospectus and semester-by-semester grade monitoring · Curriculum effective SY 2025–2026</p></div>
- <label class="no-print" style="font-size:12px;color:#64748b">Preview role<br><select id="role"><option>Student</option><option>Faculty</option><option>Program Head</option><option>Registrar</option><option>Campus Administrator</option></select></label>
-</div>
-<div class="card">
- <div class="fieldrow">
-  <label>Student name<input id="studentName" placeholder="Enter demo student name"></label>
-  <label>Student number<input id="studentNo" placeholder="Demo student number"></label>
-  <label>Academic year<input id="ay" value="2026–2027"></label>
- </div>
- <div class="no-print" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-  <button class="small" id="saveProfile">Save demo profile</button><button class="secondary small" id="print">Print / Save as PDF</button>
- </div>
-</div>
-<div class="grid">
- <div class="stat"><b id="totalSubjects">49</b><span>Curriculum subjects</span></div>
- <div class="stat"><b id="completed">0</b><span>Grades entered in this browser</span></div>
- <div class="stat"><b id="progress">0%</b><span>Recorded grade coverage</span></div>
-</div>
-<div class="tabs no-print" id="tabs">
- <button class="active" data-tab="prospectus">My Prospectus</button><button data-tab="semester">Semester Summary</button><button data-tab="faculty">Faculty Grade Entry</button>
-</div>
-<section id="prospectus" class="card">
- <h2>My Academic Progress</h2><p class="sub">All subjects from the supplied BSED English prospectus. Grade fields are editable only in the local demonstration.</p>
- <div id="curriculum"></div>
-</section>
-<section id="semester" class="card hidden">
- <h2>Semester Performance Summary</h2><p class="sub">Summary updates when demo grades are entered.</p><div id="summary"></div>
-</section>
-<section id="faculty" class="card hidden">
- <h2>Faculty Grade Entry – Demonstration</h2>
- <p class="sub">In the production system, teachers will only see assigned class offerings and enrolled students.</p>
- <div class="fieldrow" style="margin:12px 0"><label>Class / Subject<select id="facultySubject"></select></label><label>Student name<input id="facultyStudent" placeholder="Demo student"></label><label>Grade<input id="facultyGrade" placeholder="e.g. 1.75"></label></div>
- <button id="addFacultyGrade">Save demo grade</button><p id="facultyMessage" class="sub" style="margin-top:10px"></p>
-</section>
+<h2>Student Login</h2>
+<p>Sign in using your registered personal Gmail address and password.</p>
+<form id="loginForm">
+<input id="email" type="email" placeholder="Personal Gmail address" required>
+<input id="password" type="password" placeholder="Password" required>
+<button type="submit">Log In</button>
+</form>
+<p id="message"></p>
+<button id="logout" hidden>Log Out</button>
 </main>
-<footer>ISPSC Cervantes Campus · BSED English pilot concept. Production deployment requires approved hosting, secure authentication, access controls, database backups, and institutional authorization.</footer>
 <script>
-const curriculum=[
-["FIRST YEAR — 1st Semester",[["Gen Ed 101","Purposive Communication"],["Gen Ed 102","Readings in Philippine History"],["Gen Ed 103","Mathematics in the Modern World"],["Gen Ed 104","Understanding the Self"],["Gen Ed 105","Science, Technology and Society"],["Gen Ed 106","Ethics"],["Educ 101","Child and Adolescent Development and Learning Principles"],["EL 100","Introduction to Linguistics"],["PATHFit 1","Movement Competency Training"],["NSTP 101","ROTC/LTS"]]],
-["FIRST YEAR — 2nd Semester",[["Gen Ed 107","The Contemporary World"],["Gen Ed 108","Art Appreciation"],["Gen Ed 109","Gender and Society"],["Gen Ed 111","Human Reproduction"],["Educ 102","Building and Enhancing New Literacies Across the Curriculum"],["EL 101","Language, Culture and Society"],["EL 102","Structure of English"],["PATHFit 2","Exercise-based Fitness Activities"],["NSTP 102","ROTC/LTS"]]],
-["SECOND YEAR — 1st Semester",[["EL 103","Principles and Theories of Language Acquisition and Learning"],["EL 104","Language Programs and Policies in Multilingual Societies"],["EL 109","Speech and Theater Arts"],["EL 107","Teaching and Assessment of the Macro Skills"],["EL 112","Mythology and Folklore"],["Educ 103","Facilitating Learner-Centered Teaching"],["Educ 104","Assessment in Learning 1"],["Educ 106","The Teaching Profession"],["PATHFit 3","Group Exercise"]]],
-["SECOND YEAR — 2nd Semester",[["EL 108","Teaching and Assessment of Grammar"],["EL 111","Children and Adolescent Literature"],["EL 118","Technical Writing"],["EL 120","Technology for Teaching and Learning 2 (Technology in Language Education)"],["Elect 101","English for Specific Purposes"],["Educ 105","Assessment in Learning 2"],["Educ 107","Foundation of Special and Inclusive Education"],["PATHFit 4","Outdoor and Adventure Activities"]]],
-["THIRD YEAR — 1st Semester",[["EL 113","Survey of Philippine Literature"],["EL 114","Survey of Afro-Asian Literature"],["EL 115","Survey of English and American Literature"],["EL 116","Contemporary and Popular Literature"],["EL 105","Language Learning Materials Development"],["Educ 108","Technology for Teaching and Learning"],["Educ 109","The Teacher and the School Curriculum"],["FS 1","Field Study 1 (Observations of Teaching-Learning in Actual School Environment)"]]],
-["THIRD YEAR — 2nd Semester",[["EL 106","Teaching and Assessment of Literature Studies"],["EL 110","Language Education Research"],["EL 117","Literary Criticism"],["EL 119","Campus Journalism"],["Elect 102","Stylistics and Discourse Analysis"],["Educ 110","The Teacher and the Community, School Culture and Organizational Leadership"],["FS 2","Field Study 2 (Participation and Teaching Assistantship)"]]],
-["FOURTH YEAR — 1st Semester",[["TI","Practice Teaching / Internship"]]],
-["FOURTH YEAR — 2nd Semester",[["Course Audit","Seminar in Education"],["Rizal","Life and Works of Rizal"],["Res101a","Research Writing 2"],["Gen Ed 110","The Entrepreneurial Mind"]]]
-];
-const key=(s,c)=>s+"||"+c, storeKey="ispsc_bsed_english_demo_v1";
-let grades=JSON.parse(localStorage.getItem(storeKey)||"{}");
-const all=curriculum.flatMap(([s,rows])=>rows.map(([c,d])=>({s,c,d})));
-document.getElementById("totalSubjects").textContent=all.length;
-function esc(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function save(){localStorage.setItem(storeKey,JSON.stringify(grades));render();}
-function render(){
- let count=all.filter(x=>grades[key(x.s,x.c)]?.grade).length;
- document.getElementById("completed").textContent=count;
- document.getElementById("progress").textContent=Math.round(count/all.length*100)+"%";
- document.getElementById("curriculum").innerHTML=curriculum.map(([sem,rows])=>`<div class="semester"><h3>${esc(sem)}</h3><div style="overflow-x:auto"><table><thead><tr><th style="width:125px">Course Code</th><th>Subject Description</th><th style="width:120px">Grade</th><th class="hide-mobile">Status</th></tr></thead><tbody>${rows.map(([c,d])=>{let v=grades[key(sem,c)]||{};return `<tr><td class="code">${esc(c)}</td><td>${esc(d)}</td><td class="grade"><input aria-label="Grade for ${esc(c)}" data-sem="${esc(sem)}" data-code="${esc(c)}" value="${esc(v.grade||"")}" placeholder="—" ${document.getElementById("role").value==="Student"?"disabled":""}></td><td class="hide-mobile"><span class="pill">${v.grade?"Recorded":"Pending"}</span></td></tr>`}).join("")}</tbody></table></div></div>`).join("");
- document.querySelectorAll("#curriculum input").forEach(i=>i.addEventListener("change",()=>{grades[key(i.dataset.sem,i.dataset.code)]={...(grades[key(i.dataset.sem,i.dataset.code)]||{}),grade:i.value.trim()};save();}));
- document.getElementById("summary").innerHTML=curriculum.map(([sem,rows])=>{let vals=rows.map(([c])=>grades[key(sem,c)]?.grade).filter(Boolean);return `<div class="semester"><h3>${esc(sem)}</h3><p>${vals.length} of ${rows.length} subjects have a recorded demo grade.</p></div>`}).join("");
- document.getElementById("facultySubject").innerHTML=all.map(x=>`<option value="${esc(x.s+"||"+x.c)}">${esc(x.c+" — "+x.d+" ("+x.s+")")}</option>`).join("");
-}
-document.getElementById("role").addEventListener("change",render);
-document.getElementById("saveProfile").onclick=()=>{localStorage.setItem("ispsc_demo_profile",JSON.stringify({name:document.getElementById("studentName").value,no:document.getElementById("studentNo").value,ay:document.getElementById("ay").value}));alert("Demo profile saved in this browser only.");};
-document.getElementById("print").onclick=()=>window.print();
-document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("active",x===b));["prospectus","semester","faculty"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.tab));});
-document.getElementById("addFacultyGrade").onclick=()=>{let [sem,code]=document.getElementById("facultySubject").value.split("||");let grade=document.getElementById("facultyGrade").value.trim();if(!grade){document.getElementById("facultyMessage").textContent="Enter a demo grade first.";return;}grades[key(sem,code)]={grade,student:document.getElementById("facultyStudent").value};save();document.getElementById("facultyMessage").textContent="Demo grade saved locally. No server or official record was changed.";};
-const prof=JSON.parse(localStorage.getItem("ispsc_demo_profile")||"{}");for(const [id,k] of [["studentName","name"],["studentNo","no"],["ay","ay"]])if(prof[k])document.getElementById(id).value=prof[k];
-render();
-</script></body></html>
+const SUPABASE_URL = "https://zomygukkigjndnozznsg.supabase.co";
+const SUPABASE_KEY = "sb_publishable_VtaqUSPr-vz_xSTnkCEtaQ_RPNjFEFl";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const message = document.getElementById("message");
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  message.textContent = "Signing in...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email, password
+  });
+
+  if (error) {
+    message.textContent = "Login failed: " + error.message;
+    return;
+  }
+
+  message.textContent = "Welcome! Signed in as " + data.user.email;
+  document.getElementById("loginForm").hidden = true;
+  document.getElementById("logout").hidden = false;
+});
+
+document.getElementById("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  document.getElementById("loginForm").hidden = false;
+  document.getElementById("logout").hidden = true;
+  message.textContent = "You have logged out.";
+});
+</script>
+</body>
+</html>
